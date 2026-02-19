@@ -1,0 +1,95 @@
+##knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(readxl)
+library(dplyr)
+library(ggplot2)
+library(corrplot)
+library(DT)
+
+#INTRODUÇÃO 
+#Importa o arquivo do excel 
+
+dados <- read_excel("DadosCarros.xlsx")
+
+#para Vizualizar a base de dados
+
+datatable(dados)
+head(dados)
+
+#Gráfico de dispersão usando o R base
+
+dados <- read_excel("DadosCarros.xlsx")
+plot(dados$Quilometro, dados$Preco,
+     main = "Relação entre Quilômetros rodados e preço de carros usados",
+     xlab = "Quilômetros rodados (em 1000 unidades)",
+     ylab = "Preço (R$)")
+#Gráfico de dispersão usando o ggplot
+
+ggplot(dados, aes(x=Quilometro, y=Preco)) + 
+  geom_point() + 
+  labs(title = "Relação entre Quilômetros rodados e preço de venda usados",
+       x = "QuilOmetros rodados (em 1000 unidades)",
+       y = "Preço (R$)")
+
+#Os Dados
+
+dados %>% knitr::kable()
+
+#calculando Correlação manualmente 
+n <- dim(dados)[1]
+x <- dados$Quilometro
+y <- dados$Preco
+
+soma_xy <- sum(x * y)
+soma_x2 <- sum(x^2)
+soma_y2 <- sum(y^2)
+media_x <- mean(x)
+media_y <- mean(y)
+
+S_xy <- soma_xy - n * media_x * media_y
+
+S_xx <- soma_x2 - n * media_x^2
+S_yy <- soma_y2 - n * media_y^2 
+
+r <- S_xy / (sqrt(S_xx) *sqrt(S_yy))
+r 
+
+cor(x, y)
+
+#Estimadores de Mínimos Quadrados (EMQ) Reta de Regressão
+
+# Para que os resultados não saiam em notação científica:
+options(scipen = 999)
+beta_1 <- S_xy / S_xx
+beta_0 <- media_y - beta_1 * media_x
+
+#Usando diretamente a função 
+
+modelo_ajustado <- lm(Preco ~ Quilometro, data = dados)
+modelo_ajustado
+
+
+#  Valores preditos (reta ajustada):
+
+y_preditos <- beta_0 + beta_1 * x 
+dados <- dados %>% mutate(y_preditos)
+
+datatable(dados)
+
+# Diretamente do R
+#Para verificar a estrutura (os componentes) do objeto R:
+str(modelo_ajustado)
+
+#Gráfico da reta ajustada
+
+plot(x, y)
+abline(modelo_ajustado)
+
+# Gráfico usando o ggplot
+
+ggplot(dados, aes(x= Quilometro, y=Preco)) + 
+  geom_point()+
+  labs(title = "Reta ajustada dos Quilômetros rodados e preço de venda de carros usados",
+       x = "Quilômetros rodados (em 1000 unidades)",
+       y = "Preço (R$)")+
+  geom_smooth(method="lm", col="yellow", se=FALSE, formula="y~x")
+
