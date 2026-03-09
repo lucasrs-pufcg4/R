@@ -1,0 +1,10 @@
+easystats_citations     Reports citations for easystats publications
+easystats_packages      List all packages in the easystats ecosystem
+easystats_update        Update _easystats_-packages and its
+                        dependencies from CRAN, if necessary.
+easystats_zen           Welcome to the easyverse
+install_latest          Install the easystats suite from R-universe
+                        (GitHub) or CRAN
+install_suggested       Download all suggested packages
+model_dashboard         Generate a regression model summary from
+                        'easystats'

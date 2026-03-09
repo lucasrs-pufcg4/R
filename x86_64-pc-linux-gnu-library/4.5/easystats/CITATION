@@ -1,0 +1,24 @@
+bibentry(
+  bibtype="Article",
+  title="easystats: Framework for Easy Statistical Modeling, Visualization, and Reporting",
+  author=c(
+  person("Daniel", "Lüdecke"),
+  person("Mattan S.", "Ben-Shachar"),
+  person("Indrajeet", "Patil"),
+  person("Brenton M.", "Wiernik"),
+  person("Etienne", "Bacher"),
+  person("Rémi", "Thériault"),
+  person("Dominique", "Makowski")
+  ),
+  journal="CRAN",
+  doi="10.32614/CRAN.package.easystats",
+  year="2022",
+  note="R package",
+  url="https://easystats.github.io/easystats/",
+
+  textVersion =
+    paste("Lüdecke, Patil, Ben-Shachar, Wiernik, Bacher, Thériault, & Makowski (2022). easystats: Framework for Easy Statistical Modeling, Visualization, and Reporting. CRAN.",
+          "doi:10.32614/CRAN.package.easystats <https://doi.org/10.32614/CRAN.package.easystats>"
+    ),
+  mheader = "To cite easystats in publications use:"
+)

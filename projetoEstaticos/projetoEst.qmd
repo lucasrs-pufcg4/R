@@ -1,0 +1,88 @@
+---
+title: "Modelagem Estatística e Regressão Linear Múltipla Aplicada à Previsão de Vendas Semanais"
+author: 
+- "Lucas Ricardo Silva,"
+- "Ana Jéssica Galdino Farias, " 
+- "Matheus Gutemberg Rufino Narciso"
+format: html
+editor: visual
+---
+
+# Preparação 
+
+Carregando os pacotes necessário para formatar tabelas e gráficos. 
+
+```{r setup, include=TRUE}
+# Instale e carregue os pacotes necessários
+pacman::p_load(haven, tidyverse, easystats, olsrr, rstatix, flextable, skimr,readxl)
+
+#para estabelecer um padrão no documento
+knitr::opts_chunk$set(echo = TRUE)
+
+# para formatar tabelas 
+
+options(digits = 3)
+set_flextable_defaults(decimal.mark = ",", big.mark = " ")
+
+# estabelecer tema para para gráficos
+theme_set(theme_minimal())
+
+
+```
+# Introdução 
+
+O presente projeto analisa os determinantes da demanda semanal de vendas 
+de uma distribuitora de produto de higiene e limpeza, visando compreender a dinâmiica 
+do mercado comsumidor. Por meio de ferramentas estatisticas e da aplicação de modelos de regressão
+Linear Múltipla, avaliamos o impacto de diferentes variáveis sobre o volume de vendas. 
+
+
+```{r}
+library(readxl)
+
+dados <- read_excel("07 - Demanda semanal de vendas - Disponibilizar.xlsx")
+View(dados)
+```
+
+
+# Dados 
+
+## Visualização da Base de Dados de Vendas
+Após o processo de importação, realiazamos uma inspeção visual nas primeiras linhas do conjuntos de dados para validar  a estruturas da variáveis.
+
+A tabela abaixo apresenta uma amostra dos dados brutos da distribuidora. Observa-se que a estrutura segue um formato de painel semanal, permitindo identificar as flutuações nas vendas conforme as condições de mercado variam:
+```{r}
+library(flextable)
+
+# Criando a tabela estilo Excel
+dados %>% 
+  head(20) %>% # Mostra as primeiras 20 linhas (ajuste se quiser mais)
+  flextable() %>% 
+  
+  theme_zebra(
+   odd_header = "#D9D9D9",   # Cor do cabeçalho
+    odd_body = "#F2F2F2",     # Cor das linhas ímpares
+    even_body = "transparent" # Cor das linhas pares
+  ) %>%
+  
+  # Formatação Adicional
+  bold(part = "header") %>% 
+  colformat_double(digits = 2) %>% 
+  set_caption("Tabela: Dados da Distribuidora (Visualização Estilo Planilha)") %>% 
+  autofit()
+```
+Para aprofundar a compreensão sobre a natureza das variaveis, utilizamos a função skin(), que apresenda um sumário estatisticos detalhado sobre a pesquisa de dados. Esta análese diagnosticas a qualidade dos dados da distribuidora antes da modelagem 
+```{r}
+skim(dados)
+```
+
+## Relacionamento entre as Variáveis (Correlação)
+
+```{r}
+# Análise de correlação (exceto variáveis categóricas)
+dados_num <- dados %>% select_if(is.numeric)
+
+corr_matriz <- cor(dados_num, use = "complete.obs")
+corr_matriz
+```
+

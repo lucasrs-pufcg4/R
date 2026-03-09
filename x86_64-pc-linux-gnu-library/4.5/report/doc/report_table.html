@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Publication-ready Tables</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Publication-ready Tables</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#getting-started-with-correlations" id="toc-getting-started-with-correlations">Getting started with
+correlations</a></li>
+<li><a href="#t-tests" id="toc-t-tests"><em>t</em>-tests, …</a></li>
+<li><a href="#anovas" id="toc-anovas">ANOVAs</a></li>
+<li><a href="#linear-models" id="toc-linear-models">Linear
+Models</a></li>
+</ul>
+</div>
+
+<p>First, load the <code>{report}</code> package:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(report)</span></code></pre></div>
+<div id="getting-started-with-correlations" class="section level2">
+<h2>Getting started with correlations</h2>
+<p>Let’s start by demonstrating some features with simple tests. The
+function <code>report_table()</code> can be used to create a table for
+many R objects.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(mtcars<span class="sc">$</span>mpg, mtcars<span class="sc">$</span>wt)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">report_table</span>(results)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co"># Pearson&#39;s product-moment correlation</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co"># Parameter1 | Parameter2 |     r |         95% CI | t(30) |      p</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co"># -----------------------------------------------------------------</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co"># mtcars$mpg |  mtcars$wt | -0.87 | [-0.93, -0.74] | -9.56 | &lt; .001</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co"># Alternative hypothesis: two.sided</span></span></code></pre></div>
+<p>We can also obtain a shorter version by running
+<code>summary()</code> on the output (that we are going to store in a
+variable called <code>t</code> - like table)</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">report_table</span>(results))</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>t</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co"># Pearson&#39;s product-moment correlation</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co"># Parameter1 | Parameter2 |     r |         95% CI |      p</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co"># ---------------------------------------------------------</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co"># mtcars$mpg |  mtcars$wt | -0.87 | [-0.93, -0.74] | &lt; .001</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co"># Alternative hypothesis: two.sided</span></span></code></pre></div>
+<p>In the example above, running just <code>t</code> ran
+<code>print(t)</code> under the hood, which prints the table inside the
+console. However, one can nicely display that table in markdown
+documents using <code>display()</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">display</span>(t)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Parameter1</th>
+<th align="center">Parameter2</th>
+<th align="center">r</th>
+<th align="center">95% CI</th>
+<th align="center">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">mtcars<span class="math inline">\(mpg
+|  mtcars\)</span>wt</td>
+<td align="center">-0.87</td>
+<td align="center">(-0.93, -0.74)</td>
+<td align="center">&lt; .001</td>
+<td align="center"></td>
+</tr>
+</tbody>
+</table>
+<p>Alternative hypothesis: true correlation is not equal to 0</p>
+<p>We can further customize this table, by adding significance
+stars,</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">display</span>(t,</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">stars =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">&quot;Table 1&quot;</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">footer =</span> <span class="st">&quot;Correlation in the mtcars (n = 32) dataset.</span><span class="sc">\n</span><span class="st">*** p &lt; .001&quot;</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<caption>Table 1</caption>
+<thead>
+<tr class="header">
+<th align="left">Parameter1</th>
+<th align="center">Parameter2</th>
+<th align="center">r</th>
+<th align="center">95% CI</th>
+<th align="center">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">mtcars<span class="math inline">\(mpg
+|  mtcars\)</span>wt</td>
+<td align="center">-0.87</td>
+<td align="center">(-0.93, -0.74)</td>
+<td align="center">&lt; .001***</td>
+<td align="center"></td>
+</tr>
+</tbody>
+</table>
+<p>Correlation in the mtcars (n = 32) dataset. *** p &lt; .001</p>
+<p>Alternative hypothesis: true correlation is not equal to 0</p>
+</div>
+<div id="t-tests" class="section level2">
+<h2><em>t</em>-tests, …</h2>
+<p>It works similarly for <em>t</em>-tests.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">t.test</span>(mtcars<span class="sc">$</span>mpg <span class="sc">~</span> mtcars<span class="sc">$</span>am)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="fu">report_table</span>(results))</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>t</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co"># Difference |          95% CI | t(18.33) |     p | Cohen&#39;s d |  Cohen&#39;s d  CI</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co"># ----------------------------------------------------------------------------</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co"># -7.24      | [-11.28, -3.21] |    -3.77 | 0.001 |     -1.41 | [-2.26, -0.53]</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co"># Alternative hypothesis: two.sided</span></span></code></pre></div>
+<p>Note that, by default, <code>report_table()</code> prettifies the
+printing: that means that the column names and its content is,
+underneath, not necessarily what is printed, which can be a bit
+confusing. For instance, while the confidence interval <code>CI</code>
+appears as one column, it this actually made of three columns! One can
+access this <em>raw</em> table as a dataframe:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">as.data.frame</span>(t)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#   Difference   CI    CI_low   CI_high         t df_error</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co"># 1  -7.244939 0.95 -11.28019 -3.209684 -3.767123 18.33225</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#             p Alternative  Cohens_d Cohens_d_CI_low</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co"># 1 0.001373638   two.sided -1.411046       -2.260021</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#   Cohens_d_CI_high</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co"># 1       -0.5342256</span></span></code></pre></div>
+<p>In fact, the function used to <em>prettify</em> the output is called
+<code>insight::format_table()</code> and is accessible to you too, so
+that you can prettify the output while keeping it as a data frame.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>insight<span class="sc">::</span><span class="fu">format_table</span>(<span class="fu">as.data.frame</span>(t), <span class="at">stars =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#   Difference          95% CI t(18.33)       p Alternative</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co"># 1      -7.24 [-11.28, -3.21]    -3.77 0.001**   two.sided</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#   Cohen&#39;s d  Cohen&#39;s d  CI</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co"># 1     -1.41 [-2.26, -0.53]</span></span></code></pre></div>
+<p>Also, you can join the results of multiple tables:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>results1 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(mtcars<span class="sc">$</span>mpg <span class="sc">~</span> mtcars<span class="sc">$</span>am)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>results2 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(mtcars<span class="sc">$</span>wt <span class="sc">~</span> mtcars<span class="sc">$</span>am)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>results3 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(mtcars<span class="sc">$</span>qsec <span class="sc">~</span> mtcars<span class="sc">$</span>am)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="fu">report_table</span>(results1),</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>  <span class="fu">report_table</span>(results2),</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>  <span class="fu">report_table</span>(results3)</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>)</span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="fu">display</span>(results)</span></code></pre></div>
+<table>
+<colgroup>
+<col width="9%" />
+<col width="8%" />
+<col width="10%" />
+<col width="10%" />
+<col width="9%" />
+<col width="13%" />
+<col width="5%" />
+<col width="5%" />
+<col width="6%" />
+<col width="8%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Parameter</th>
+<th align="center">Group</th>
+<th align="center">Mean_Group1</th>
+<th align="center">Mean_Group2</th>
+<th align="center">Difference</th>
+<th align="center">95% CI</th>
+<th align="center">t</th>
+<th align="center">df</th>
+<th align="center">p</th>
+<th align="center">Cohen’s d</th>
+<th align="center">Cohen’s d CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">mtcars<span class="math inline">\(mpg  |
+mtcars\)</span>am</td>
+<td align="center">17.15</td>
+<td align="center">24.39</td>
+<td align="center">-7.24</td>
+<td align="center">(-11.28, -3.21)</td>
+<td align="center">-3.77</td>
+<td align="center">18.33</td>
+<td align="center">0.001</td>
+<td align="center">-1.41</td>
+<td align="center">(-2.26, -0.53)</td>
+<td align="center"></td>
+</tr>
+<tr class="even">
+<td align="left">mtcars<span class="math inline">\(wt   |
+mtcars\)</span>am</td>
+<td align="center">3.77</td>
+<td align="center">2.41</td>
+<td align="center">1.36</td>
+<td align="center">(0.85, 1.86)</td>
+<td align="center">5.49</td>
+<td align="center">29.23</td>
+<td align="center">&lt; .001</td>
+<td align="center">1.93</td>
+<td align="center">(1.08, 2.77)</td>
+<td align="center"></td>
+</tr>
+<tr class="odd">
+<td align="left">mtcars<span class="math inline">\(qsec |
+mtcars\)</span>am</td>
+<td align="center">18.18</td>
+<td align="center">17.36</td>
+<td align="center">0.82</td>
+<td align="center">(-0.49, 2.14)</td>
+<td align="center">1.29</td>
+<td align="center">25.53</td>
+<td align="center">0.209</td>
+<td align="center">0.46</td>
+<td align="center">(-0.26, 1.18)</td>
+<td align="center"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="anovas" class="section level2">
+<h2>ANOVAs</h2>
+</div>
+<div id="linear-models" class="section level2">
+<h2>Linear Models</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(Petal.Length <span class="sc">~</span> Species <span class="sc">*</span> Petal.Width, <span class="at">data =</span> iris)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">report_table</span>(model)</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co"># Parameter                          | Coefficient</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co"># ------------------------------------------------</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co"># (Intercept)                        |        1.33</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co"># Species [versicolor]               |        0.45</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co"># Species [virginica]                |        2.91</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co"># Petal Width                        |        0.55</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co"># Species [versicolor] × Petal Width |        1.32</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co"># Species [virginica] × Petal Width  |        0.10</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#                                    |            </span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co"># AIC                                |            </span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co"># AICc                               |            </span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co"># BIC                                |            </span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co"># R2                                 |            </span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co"># R2 (adj.)                          |            </span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co"># Sigma                              |            </span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co"># Parameter                          |        95% CI | t(144)</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co"># -----------------------------------------------------------</span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co"># (Intercept)                        | [ 1.07, 1.59] |  10.14</span></span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co"># Species [versicolor]               | [-0.28, 1.19] |   1.21</span></span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a><span class="co"># Species [virginica]                | [ 2.11, 3.72] |   7.17</span></span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a><span class="co"># Petal Width                        | [-0.42, 1.52] |   1.12</span></span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a><span class="co"># Species [versicolor] × Petal Width | [ 0.23, 2.42] |   2.38</span></span>
+<span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a><span class="co"># Species [virginica] × Petal Width  | [-0.94, 1.14] |   0.19</span></span>
+<span id="cb10-28"><a href="#cb10-28" tabindex="-1"></a><span class="co">#                                    |               |       </span></span>
+<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a><span class="co"># AIC                                |               |       </span></span>
+<span id="cb10-30"><a href="#cb10-30" tabindex="-1"></a><span class="co"># AICc                               |               |       </span></span>
+<span id="cb10-31"><a href="#cb10-31" tabindex="-1"></a><span class="co"># BIC                                |               |       </span></span>
+<span id="cb10-32"><a href="#cb10-32" tabindex="-1"></a><span class="co"># R2                                 |               |       </span></span>
+<span id="cb10-33"><a href="#cb10-33" tabindex="-1"></a><span class="co"># R2 (adj.)                          |               |       </span></span>
+<span id="cb10-34"><a href="#cb10-34" tabindex="-1"></a><span class="co"># Sigma                              |               |       </span></span>
+<span id="cb10-35"><a href="#cb10-35" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb10-36"><a href="#cb10-36" tabindex="-1"></a><span class="co"># Parameter                          |      p | Std. Coef.</span></span>
+<span id="cb10-37"><a href="#cb10-37" tabindex="-1"></a><span class="co"># --------------------------------------------------------</span></span>
+<span id="cb10-38"><a href="#cb10-38" tabindex="-1"></a><span class="co"># (Intercept)                        | &lt; .001 |      -1.01</span></span>
+<span id="cb10-39"><a href="#cb10-39" tabindex="-1"></a><span class="co"># Species [versicolor]               | 0.227  |       1.16</span></span>
+<span id="cb10-40"><a href="#cb10-40" tabindex="-1"></a><span class="co"># Species [virginica]                | &lt; .001 |       1.72</span></span>
+<span id="cb10-41"><a href="#cb10-41" tabindex="-1"></a><span class="co"># Petal Width                        | 0.267  |       0.24</span></span>
+<span id="cb10-42"><a href="#cb10-42" tabindex="-1"></a><span class="co"># Species [versicolor] × Petal Width | 0.019  |       0.57</span></span>
+<span id="cb10-43"><a href="#cb10-43" tabindex="-1"></a><span class="co"># Species [virginica] × Petal Width  | 0.848  |       0.04</span></span>
+<span id="cb10-44"><a href="#cb10-44" tabindex="-1"></a><span class="co">#                                    |        |           </span></span>
+<span id="cb10-45"><a href="#cb10-45" tabindex="-1"></a><span class="co"># AIC                                |        |           </span></span>
+<span id="cb10-46"><a href="#cb10-46" tabindex="-1"></a><span class="co"># AICc                               |        |           </span></span>
+<span id="cb10-47"><a href="#cb10-47" tabindex="-1"></a><span class="co"># BIC                                |        |           </span></span>
+<span id="cb10-48"><a href="#cb10-48" tabindex="-1"></a><span class="co"># R2                                 |        |           </span></span>
+<span id="cb10-49"><a href="#cb10-49" tabindex="-1"></a><span class="co"># R2 (adj.)                          |        |           </span></span>
+<span id="cb10-50"><a href="#cb10-50" tabindex="-1"></a><span class="co"># Sigma                              |        |           </span></span>
+<span id="cb10-51"><a href="#cb10-51" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb10-52"><a href="#cb10-52" tabindex="-1"></a><span class="co"># Parameter                          | Std. Coef. 95% CI |    Fit</span></span>
+<span id="cb10-53"><a href="#cb10-53" tabindex="-1"></a><span class="co"># ---------------------------------------------------------------</span></span>
+<span id="cb10-54"><a href="#cb10-54" tabindex="-1"></a><span class="co"># (Intercept)                        |    [-1.53, -0.48] |       </span></span>
+<span id="cb10-55"><a href="#cb10-55" tabindex="-1"></a><span class="co"># Species [versicolor]               |    [ 0.63,  1.69] |       </span></span>
+<span id="cb10-56"><a href="#cb10-56" tabindex="-1"></a><span class="co"># Species [virginica]                |    [ 1.16,  2.28] |       </span></span>
+<span id="cb10-57"><a href="#cb10-57" tabindex="-1"></a><span class="co"># Petal Width                        |    [-0.18,  0.65] |       </span></span>
+<span id="cb10-58"><a href="#cb10-58" tabindex="-1"></a><span class="co"># Species [versicolor] × Petal Width |    [ 0.10,  1.05] |       </span></span>
+<span id="cb10-59"><a href="#cb10-59" tabindex="-1"></a><span class="co"># Species [virginica] × Petal Width  |    [-0.40,  0.49] |       </span></span>
+<span id="cb10-60"><a href="#cb10-60" tabindex="-1"></a><span class="co">#                                    |                   |       </span></span>
+<span id="cb10-61"><a href="#cb10-61" tabindex="-1"></a><span class="co"># AIC                                |                   | 128.29</span></span>
+<span id="cb10-62"><a href="#cb10-62" tabindex="-1"></a><span class="co"># AICc                               |                   | 129.08</span></span>
+<span id="cb10-63"><a href="#cb10-63" tabindex="-1"></a><span class="co"># BIC                                |                   | 149.36</span></span>
+<span id="cb10-64"><a href="#cb10-64" tabindex="-1"></a><span class="co"># R2                                 |                   |   0.96</span></span>
+<span id="cb10-65"><a href="#cb10-65" tabindex="-1"></a><span class="co"># R2 (adj.)                          |                   |   0.96</span></span>
+<span id="cb10-66"><a href="#cb10-66" tabindex="-1"></a><span class="co"># Sigma                              |                   |   0.36</span></span></code></pre></div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

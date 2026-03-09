@@ -1,0 +1,126 @@
+---
+title: "primeira experiencia"
+author: "Lucas Ricardo Silva"
+format: html
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# 1. Introdução
+
+O presente trabalho tem como objetivo analisar a relação entre a quilometragem rodada e o preço de carros usados.
+
+Será realizada uma análise exploratória dos dados, seguida do cálculo da correlação e do ajuste de um modelo de regressão linear simples.
+
+# 2 Carregando Pacotes
+
+Nessa etapa, são carregadas as bibliotecas necessárias para a análise. vamos importar :
+
+```{r}
+library(readxl)
+library(dplyr)
+library(ggplot2)
+library(DT)
+library(knitr)
+```
+
+# 3 Importação dos Dados
+
+Os dados são importados a partir de um arquivo Excel.
+
+```{r}
+dados <- read_excel("DadosCarros.xlsx")
+```
+
+Visualizando as primeiras linhas da base:
+
+```{r}
+head(dados)
+
+```
+
+# 4. Análise Exploratória
+
+A seguir, apresenta-se o gráfico de dispersão para verificar visualmente a relação entre quilometragem e preço.
+
+```{r, echo=FALSE}
+ggplot(dados, aes(x = Quilometro, y = Preco))+
+  geom_point()+
+  labs(title = "Gráfico de Dispersão",
+       x = "Quilômetros rodados",
+       y = "Preço")
+
+```
+
+# 5. Cálculo da Correlação<br>
+
+# 5.1 Cálculo Manual
+
+```{r}
+
+n <- nrow(dados)
+
+x <- dados$Quilometro
+y <- dados$Preco
+soma_xy <- sum(x * y)
+soma_x2 <- sum(x^2)
+soma_y2 <- sum(y^2)
+
+media_x <- mean(x)
+media_y <- mean(y)
+
+S_xy <- soma_xy - n * media_x * media_y
+S_xx <- soma_x2 - n * media_x^2
+S_yy <- soma_y2 - n * media_y^2 
+
+r_manual <- S_xy / (sqrt(S_xx) * sqrt(S_yy))
+r_manual
+
+```
+
+# 6. Regressão Linear Simples<br>
+# 6.1 Cálculo Manual dos Estimadores (MQO)
+
+```{r}
+options(scipen = 999)
+
+beta_1 <- S_xy / S_xx
+beta_0 <- media_y - beta_1 * media_x
+```
+
+```{r, echo=FALSE}
+cat("β1 =",beta_1)
+cat("β2=",beta_0)
+
+```
+Equação estimada da reta:
+
+y^​=β0​+β1​x
+
+# 6.2 Ajuste do Modelo com lm()
+
+```{r, echo=FALSE}
+modelo_ajustado <- lm(Preco ~ Quilometro, data = dados)
+summary(modelo_ajustado)
+```
+
+# 7. Gráfico da Reta Ajustada
+```{r}
+plot(x, y,
+     main = "Reta de Regressão Ajustada",
+     xlab = "Quilômetros rodados",
+     ylab = "Preço",
+     pch = 19)
+
+abline(modelo_ajustado, col = "red", lwd = 2)
+```
+
+# 8. Conclusão
+
+Com base na análise realizada, observa-se que existe uma relação linear entre a quilometragem rodada e o preço dos carros usados.
+
+O modelo de regressão linear permite estimar o valor do veículo a partir da quilometragem.
+
+
