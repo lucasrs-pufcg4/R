@@ -8,9 +8,9 @@ format: html
 editor: visual
 ---
 
-# Preparação 
+# 1 Preparação
 
-Carregando os pacotes necessário para formatar tabelas e gráficos. 
+Carregando os pacotes necessário para formatar tabelas e gráficos.
 
 ```{r setup, include=TRUE}
 # Instale e carregue os pacotes necessários
@@ -29,13 +29,12 @@ theme_set(theme_minimal())
 
 
 ```
-# Introdução 
 
-O presente projeto analisa os determinantes da demanda semanal de vendas 
-de uma distribuitora de produto de higiene e limpeza, visando compreender a dinâmiica 
-do mercado comsumidor. Por meio de ferramentas estatisticas e da aplicação de modelos de regressão
-Linear Múltipla, avaliamos o impacto de diferentes variáveis sobre o volume de vendas. 
+# 2 Introdução
 
+O presente projeto investiga os determinantes da demanda semanal de uma distribuidora de produtos de higiene e limpeza. Em um cenário de mercado dinâmico, a capacidade de prever o volume de vendas e identificar as variáveis que mais impactam o consumo é um diferencial estratégico crítico para a gestão de estoques e planejamento financeiro.
+
+Por meio de ferramentas de análise exploratória e da aplicação de modelos de Regressão Linear Múltipla, este estudo busca quantificar a influência de fatores internos (como preço e investimento em marketing) e externos (como temperatura e capilaridade de mercado) sobre o desempenho comercial. O objetivo final é fornecer um modelo estatístico robusto que auxilie na tomada de decisões baseada em evidências, otimizando a operação logística da distribuidora.
 
 ```{r}
 library(readxl)
@@ -44,13 +43,14 @@ dados <- read_excel("07 - Demanda semanal de vendas - Disponibilizar.xlsx")
 View(dados)
 ```
 
-
-# Dados 
+# 3 Dados
 
 ## Visualização da Base de Dados de Vendas
-Após o processo de importação, realiazamos uma inspeção visual nas primeiras linhas do conjuntos de dados para validar  a estruturas da variáveis.
+
+Após o processo de importação, realiazamos uma inspeção visual nas primeiras linhas do conjuntos de dados para validar a estruturas da variáveis.
 
 A tabela abaixo apresenta uma amostra dos dados brutos da distribuidora. Observa-se que a estrutura segue um formato de painel semanal, permitindo identificar as flutuações nas vendas conforme as condições de mercado variam:
+
 ```{r}
 library(flextable)
 
@@ -71,18 +71,162 @@ dados %>%
   set_caption("Tabela: Dados da Distribuidora (Visualização Estilo Planilha)") %>% 
   autofit()
 ```
-Para aprofundar a compreensão sobre a natureza das variaveis, utilizamos a função skin(), que apresenda um sumário estatisticos detalhado sobre a pesquisa de dados. Esta análese diagnosticas a qualidade dos dados da distribuidora antes da modelagem 
+
+Para aprofundar a compreensão sobre a natureza das variáveis, utilizamos a função skim(), que apresenta um sumário estatístico detalhado. Esta análise é fundamental para identificar:
+
+Valores Ausentes (Missing Values): Verificação de lacunas que possam enviesar o modelo.
+
+Distribuição: Observação da média, desvio padrão e decis para identificar possíveis anomalias ou necessidades de transformação.
+
+Histogramas Rápidos: Uma visão inicial da simetria das variáveis, como a Demanda e o Preço.
+
 ```{r}
 skim(dados)
 ```
 
-## Relacionamento entre as Variáveis (Correlação)
+# 4 Análises Bivariadas (Correlaçâo e visualização)
+
+Nesta etapa, aplicamos o coeficiente de correlação de Pearson para identificar a força e a direção da relação linear entre a demanda e os demais fatores operacionais e de mercado. Essa análise é fundamental para selecionar quais variáveis têm maior potencial preditivo para o modelo de regressão.
 
 ```{r}
-# Análise de correlação (exceto variáveis categóricas)
+library(corrplot)
+# 1. Seleção das variaveis numéricas 
 dados_num <- dados %>% select_if(is.numeric)
-
+# 2 Cálculo da matriz (Pearson por padrão)
 corr_matriz <- cor(dados_num, use = "complete.obs")
+#3 Exibição da tabela Numérica 
 corr_matriz
+#Exibiçao do grafico 
+corrplot(corr_matriz,
+         method = "color",
+         type = "upper",
+         addCoef.col = "black",
+         tl.col = "black",
+         diag = FALSE,
+         title = "\n Mapa de calor das Correlações",
+         mar = c(0,0,2,0))
 ```
 
+## 4.1 Interpretação dos Resultados
+
+Nesta subseção, procedemos á intepretação analítica dos coeficiente e das correlaçôes obtidas , traduzindo os indicadores estatisticos em insights operacionais para a distribuidora.
+
+## 4.1.1 Impulsionamento de Venda
+
+A análise identifica as variáveis que exercem maior influência positiva sobre a demanda semanal. Para esta interpretação, consideramos tanto a força de correlação de Pearson quanto a significância estatística no modelo de regressão:
+
+-   **Capilaridade de Mercado (PDVs):**Obserca-se que o número de pontos de vendas é o principal Impulsionador da demanda. Estatiscamente, isso indica que a expansão da rede de distribuição tem um efeito multiplicador direto no volume vendido, apresentado a maior correlação positiva observada (r = 0,66).
+
+-   **Eficácia do Marketing:** O investimento em Marketing apresenta uma correlaçao positiva moderada (r = 0,44), o que nos permiti intepretar que as campanhas publicitarias são eficazes em deslocar a curva de demanda para cima, justificando o recurso nessa área.
+
+-   **ANÁLISE DE LAGS:** A interpretação das variáveis de lag (semanas anteriores) sugere que existe um componente de fidelidade na demanda. As vendas passadas influenciam o comportamento presente, indicando que uma base de clientes ativa tende a manter um consumo residual, embora em menor escala que o impacto das ações de marketing atuais.
+
+## 4.1.2 Dinâmica Temporal (Efeito de Lag)
+-   **Inércia do consumo:**  Observe-se que lag1_demanda(vendas de semana anterior) apresenta 
+uma correlação positiva. Isso sugere que a demanda não é puramente aleatório, mas carrega um efeito resudual do compotamento de compra recentes.
+
+-   **Sazonalidade Curta:**  As correlações com lag2 e lag3 também foram analisadas para identificar se padrões de quinzenas ou meses anteriores impactam o volume atual, auxiliando na calibração das previsões de estoque.
+
+## 4.1.3 Influência da Concorrência e Fatores Externos
+Nesta categoria, avaliamos o impacto de elementos fora do controle direto da distribuidora:
+
+-   **Estoque do Concorrente (estoque_conc):** A analise indica uma correlação muita baixa(próxima de zero) com a demanda. Isoo sugere que, para este mercado especifico, o nivel de estoque da concorrência não tem sido um fator determinante imediato para perda ou ganho de vendas na mesma semana.  
+
+-   **Temperatura:** Assim como os fatores de concorrência, a temperatura não demonstrou força estatística suficiente para ser considerada um motor principal de vendas. Conforme o princípio da parcimônia adotado neste relatório, variáveis com este perfil podem ser desconsideradas no modelo final para evitar complexidade desnecessária.
+ 
+## 4.2  Análise da Demanda por Categorias (Boxplots) 
+
+Alem das relações lineares entre núneros, utilizamos o boxplot para verificar se existem diferença significativas no volume de vendas entre diferentes grupos (como categorias de produtos e de regiôes). Esta visualização é crucial para identificar a mediana, despersão dos dados e apresença de outliers. 
+
+```{r}
+library(ggplot2)
+#| label: boxplot_demanda
+ggplot(dados, aes(x = estacao, y = demanda, fill = estacao)) + 
+  geom_boxplot(alpha = 0.7) + 
+  theme_minimal() +
+ labs(title = "Distribuição da Demanda por Estação",
+       subtitle = "Análise de sazonalidade",
+       x = "Estação do Ano",
+       y = "Volume de Vendas") + 
+  theme(legend.position = "none")
+```
+
+Visto que as medianas e as amplitudes variam entre as estaçôes, a variável "estacao" demostra ser fator relevante de sazonalidade. Portanto,ela deve ser considerado no modelo de regressão para garantir que as previsôes de demanda levem em conta o periodo do ano.
+
+## 4.2.1 Análise do Impacto Promocional (Boxplot)
+
+Abaixo, analisamos como a realização de promoções desloca o patamar de consumo dos produtos:
+
+```{r, echo=FALSE}
+#| label: boxplot_promocao
+
+# Segundo boxplot para comparar semanas com e sem promoção
+ggplot(dados, aes(x = promocao, y = demanda, fill = promocao)) + 
+  geom_boxplot(alpha = 0.7) + 
+  scale_fill_manual(values = c("#E69F00", "#56B4E9")) + # Cores distintas para destacar
+  theme_minimal() +
+  labs(title = "Impacto das Promoções na Demanda",
+       subtitle = "Comparação direta de volume de vendas",
+       x = "Promoção Ativa",
+       y = "Volume de Vendas") + 
+  theme(legend.position = "none")
+```
+-   **Elevação do Patamar de Vendas:** A comparação entre os blocos revela se a mediana das semanas com promoção é superior às semanas regulares. Esse deslocamento vertical é a prova visual da eficácia das campanhas em atrair volume de vendas.
+
+-   **Estabilidade vs. Picos:** Se o bloco "Sim" (com promoção) for mais alongado que o bloco "Não", isso indica que as promoções geram uma demanda mais volátil, com grandes picos seguidos de variações, enquanto as semanas sem promoção mantêm um fluxo mais constante.
+
+-   **Outliers e Rupturas:** Outliers e Rupturas: Pontos atípicos durante as promoções podem sinalizar sucessos excepcionais de vendas ou, caso estejam na parte inferior, possíveis falhas logísticas (ruptura de estoque) em momentos de alta demanda.
+
+# 5 Análise de Regressão Linear
+Nesta etapa, quantificamos o impacto das variaveis selecionadas sobre a demanda. O modelo de regressão múltipla nos permite isolar o efeito de cada fator, mantendo os demais constantes.
+
+
+
+## 5.1 Estimativa de modelo 
+
+Abaixo apresentamos o sumário estaticos do modelo. Aqui observamos quais variaveis tẽm impacto real (significância) e qual o poder de explicação do modelo (R²).
+
+```{r}
+#| label: modelo_regressao
+
+# Criando o modelo com as variáveis
+modelo_Total  <- lm(demanda ~ ., data = dados)
+# Exibindo os resultados de forma organizada
+summary(modelo_Total)
+```
+## 5.2 Interpretação dos Resultados do Modelo
+O modelo de regressão múltipla apresentou um **R² ajustado de 0,975** indicando que as variáveis selecionadas explica **97,5% da variação na demanda semanal**.Abaixo, detalhamente os principais achados:
+
+## 5.2.1  Variáveis com Maior Impacto (Significância Máxima ***)
+-   **Investimento em Marketing (invest_marketing):** Apresenta um coeficiente positivo de **36,8**. Isso significa que, para unidade monetaria em marketing, a demanda cresce aproximadamente 36 unidades em 8,5 unidades. 
+
+-   **Preço (preco):** Como esperado pela lei da oferta e demanda, o coeficiente é nagativo (**-8,53**). Cada aumento 1 unidade no preço reduz a demanda em 8,5 unidades.
+
+-   **Capilaridade (num_pdv):** O núnero de pontos de venda é um motor forte de crescimento. Cada movo PDV adicionado gera um incremento de **4,5** na demanda semanal.
+
+-   **Promoção (promocaoSim):** Semanas com promoção ativa vendem, em média, **122 unidades a mais** do que semanas sem promoção.
+
+-   **Final de Semana (periodo):** Vendas realizadas em finais de semana são significativamente maiores (**+70,2 unidades**).
+
+## 5.2.2 Influência Externa e Sazonalidade
+
+-    **Temperatura:** Curiosamente, a temperatura tem um impacto positivo significativo (**2,25**). O aumento do calor parece impulsionar a demanda por estes produtos de higiene/limpeza.
+
+-    **Verão:**  É a estação com maior impacto positivo (**+81,9 unidades**), confirmando o que vimos no boxplot anterior.
+
+-    **Estoque do Concorrente (estoque_conc)** Apresenta uma relação positiva, porém muito pequena (**0,03**). Embora estatisticamente significante, seu impacto prático na demanda é reduzido comparado ao marketing ou preço.
+
+## 5.2.3 Variáveis não significates(Sem estrelinhas)
+
+-    **Semana:** A passagem do tempo cronológico isolado não afeta a demanda (**p = 0,98**)
+
+-    **Lag1 e Lag3:** Não apresentaram relevância estatistica imediata, sugerindo que o impacto das vendas de semanas muito anteriores é diluído pelos fatores atuais (preços e marketing)
+
+# 6 Seleção e comparação de Modelos
+# 7 Diagnóstico de Residuos(Pressuposto)
+
+# 8 Coeficiente Padronizada
+
+# 9 Previsôes e Intervalos
+
+# 10 Conclusão
